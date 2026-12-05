@@ -38,3 +38,14 @@ artifacts/*
 # IDE settings
 .vscode/
 .idea/
+
+# Required production model artifacts
+!artifacts/tuned_lstm_model.keras
+!artifacts/xgboost_model.json
+!artifacts/lstm_feature_scaler.joblib
+!artifacts/lstm_target_scaler.joblib
+!artifacts/lstm_metadata.json
+
+# Temporary backup files
+*.bak
+*.backup

@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+venv
+env
+envs
+__pycache__
+.pytest_cache
+.DS_Store
+*.pyc
+*.ipynb
+.env
+.env.*
+*.pem
+*.key
+*.bak
+*.backup
