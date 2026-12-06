@@ -24,6 +24,11 @@ CONTAINER_NAME = os.getenv(
     "marketpulse-data",
 )
 
+
+# ==========================================
+# Approved MarketPulse Datasets
+# ==========================================
+
 DATA_FILES = (
     "MSFT_stock_data.csv",
     "MSFT_hourly_data.csv",
@@ -31,6 +36,16 @@ DATA_FILES = (
     "prediction_daily_metrics.csv",
 )
 
+INTRADAY_FILES = (
+    "MSFT_5min_data.csv",
+)
+
+ALL_DATA_FILES = DATA_FILES + INTRADAY_FILES
+
+
+# ==========================================
+# Azure Authentication
+# ==========================================
 
 @lru_cache(maxsize=1)
 def get_container_client():
@@ -86,14 +101,22 @@ def get_container_client():
     return service.get_container_client(CONTAINER_NAME)
 
 
+# ==========================================
+# Dataset Validation
+# ==========================================
+
 def validate_filename(filename):
     """Allow only approved MarketPulse datasets."""
 
-    if filename not in DATA_FILES:
+    if filename not in ALL_DATA_FILES:
         raise ValueError(
             f"Unsupported dataset: {filename}"
         )
 
+
+# ==========================================
+# Read Cloud Dataset
+# ==========================================
 
 def read_csv_from_azure(filename):
     """Read a cloud CSV directly into a DataFrame."""
@@ -108,6 +131,10 @@ def read_csv_from_azure(filename):
 
     return pd.read_csv(BytesIO(content))
 
+
+# ==========================================
+# Download Individual Dataset
+# ==========================================
 
 def download_file(filename):
     """Download a cloud dataset to local storage."""
@@ -147,6 +174,10 @@ def download_file(filename):
     return destination
 
 
+# ==========================================
+# Upload Individual Dataset
+# ==========================================
+
 def upload_file(filename):
     """Upload a local dataset to Azure Blob Storage."""
 
@@ -170,19 +201,27 @@ def upload_file(filename):
     print(f"Uploaded: {filename}")
 
 
+# ==========================================
+# Main Pipeline Dataset Synchronization
+# ==========================================
+
 def download_all_datasets():
-    """Restore persistent cloud datasets."""
+    """Restore persistent main pipeline datasets."""
 
     for filename in DATA_FILES:
         download_file(filename)
 
 
 def upload_all_datasets():
-    """Synchronize updated datasets to Azure."""
+    """Synchronize updated main pipeline datasets."""
 
     for filename in DATA_FILES:
         upload_file(filename)
 
+
+# ==========================================
+# List All Cloud Datasets
+# ==========================================
 
 def list_datasets():
     """List available MarketPulse cloud datasets."""
@@ -195,5 +234,5 @@ def list_datasets():
             "size_bytes": blob.size,
         }
         for blob in container.list_blobs()
-        if blob.name in DATA_FILES
+        if blob.name in ALL_DATA_FILES
     ]
