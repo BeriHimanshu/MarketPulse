@@ -1,3 +1,4 @@
+
 """Azure Blob Storage utilities for MarketPulse."""
 
 import os
@@ -8,6 +9,10 @@ from io import BytesIO
 
 import pandas as pd
 
+from azure.identity import (
+    AzureCliCredential,
+    ManagedIdentityCredential,
+)
 from azure.storage.blob import BlobServiceClient
 
 
@@ -31,18 +36,52 @@ DATA_FILES = (
 def get_container_client():
     """Create and reuse the Azure container client."""
 
-    connection_string = os.getenv(
-        "AZURE_STORAGE_CONNECTION_STRING"
-    )
+    auth_mode = os.getenv(
+        "AZURE_STORAGE_AUTH_MODE",
+        "connection_string",
+    ).strip().lower()
 
-    if not connection_string:
-        raise RuntimeError(
-            "Azure storage credentials are not configured."
+    if auth_mode == "connection_string":
+
+        connection_string = os.getenv(
+            "AZURE_STORAGE_CONNECTION_STRING"
         )
 
-    service = BlobServiceClient.from_connection_string(
-        connection_string
-    )
+        if not connection_string:
+            raise RuntimeError(
+                "Azure storage connection string is not configured."
+            )
+
+        service = BlobServiceClient.from_connection_string(
+            connection_string
+        )
+
+    elif auth_mode in ("azure_cli", "managed_identity"):
+
+        account_url = os.getenv(
+            "AZURE_STORAGE_ACCOUNT_URL"
+        )
+
+        if not account_url:
+            raise RuntimeError(
+                "Azure storage account URL is not configured."
+            )
+
+        if auth_mode == "azure_cli":
+            credential = AzureCliCredential()
+
+        else:
+            credential = ManagedIdentityCredential()
+
+        service = BlobServiceClient(
+            account_url=account_url,
+            credential=credential,
+        )
+
+    else:
+        raise ValueError(
+            f"Unsupported storage authentication mode: {auth_mode}"
+        )
 
     return service.get_container_client(CONTAINER_NAME)
 

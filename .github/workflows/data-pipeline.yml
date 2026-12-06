@@ -1,0 +1,77 @@
+
+name: MarketPulse Automated Data Pipeline
+
+on:
+  schedule:
+    - cron: '17 * * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: marketpulse-data-pipeline
+  cancel-in-progress: false
+
+jobs:
+  update-market-data:
+    name: Update Market Data and Forecasts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      PYTHONPATH: src
+      MARKETPULSE_DATA_SOURCE: local
+      AZURE_STORAGE_AUTH_MODE: azure_cli
+      AZURE_STORAGE_ACCOUNT_URL: https://marketpulsef0e062e0.blob.core.windows.net
+      AZURE_STORAGE_CONTAINER: marketpulse-data
+      TF_CPP_MIN_LOG_LEVEL: "2"
+      TF_NUM_INTRAOP_THREADS: "2"
+      TF_NUM_INTEROP_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-api.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-api.txt
+
+      - name: Authenticate with Azure using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Verify Azure Blob Storage access
+        run: |
+          python -c "from marketpulse.storage.azure_blob import list_datasets; print(list_datasets())"
+
+      - name: Execute MarketPulse data pipeline
+        run: |
+          python -m marketpulse.pipeline.run_pipeline \
+            --download \
+            --upload
+
+      - name: Verify cloud datasets
+        run: |
+          python -c "from marketpulse.storage.azure_blob import list_datasets; print(list_datasets())"
+
+      - name: Pipeline summary
+        run: |
+          echo "MarketPulse automated pipeline completed."
+          echo "Execution time: $(date -u)"
+          echo "Ticker: MSFT"
+          echo "Storage: Azure Blob Storage"
+          echo "API: https://marketpulse-api.azurewebsites.net"
