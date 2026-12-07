@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="MarketPulse - AI-powered stock forecasting and financial analytics platform.">
+
+    <title>MarketPulse | AI Stock Analytics</title>
+
+    <link rel="stylesheet" href="/static/style.css?v=2.2">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+    <script src="/static/script.js?v=2.2" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-icon">MP</span>
+            <div>
+                <h1>MarketPulse</h1>
+                <span>Intelligent Financial Analytics</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#forecast">AI Forecast</a>
+            <a href="#performance">Performance</a>
+            <a href="/docs" target="_blank" rel="noopener">API Docs</a>
+        </nav>
+
+        <div class="system-status" id="system-status">
+            Connecting...
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="hero" id="overview">
+            <div>
+                <span class="eyebrow">
+                    NEAR-REAL-TIME STOCK FORECASTING &amp; ANALYTICS
+                </span>
+
+                <h2>Market Overview</h2>
+
+                <p>
+                    Cloud-powered stock analytics and machine
+                    learning forecasts.
+                </p>
+            </div>
+
+            <button id="refresh-button">
+                Refresh Data
+            </button>
+        </section>
+
+        <div class="stock-heading">
+            <div>
+                <h2>Microsoft Corporation</h2>
+                <span>NASDAQ: MSFT</span>
+            </div>
+
+            <span id="market-timestamp">
+                Loading market timestamp...
+            </span>
+        </div>
+
+        <section class="kpi-grid">
+
+            <article class="card">
+                <span class="card-label">Latest Recorded Price</span>
+                <h3 id="latest-price">--</h3>
+                <p>USD per share · five-minute bar</p>
+            </article>
+
+            <article class="card">
+                <span class="card-label">Predicted Next Close</span>
+                <h3 id="predicted-price">--</h3>
+                <p>Next session after forecast baseline</p>
+            </article>
+
+            <article class="card">
+                <span class="card-label">Predicted Return</span>
+                <h3 id="predicted-return">--</h3>
+                <p>Ensemble model estimate</p>
+            </article>
+
+            <article class="card">
+                <span class="card-label">Latest Five-Minute Volume</span>
+                <h3 id="market-volume">--</h3>
+                <p>Shares traded in latest recorded bar</p>
+            </article>
+
+        </section>
+
+        <section class="chart-section card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Stock Price Performance</h2>
+
+                    <p id="chart-subtitle">
+                        Microsoft five-minute market data
+                    </p>
+                </div>
+
+                <div class="interval-selector"
+                     role="group"
+                     aria-label="Chart interval">
+
+                    <button type="button"
+                            data-interval="5m"
+                            aria-pressed="true">
+                        5 Min
+                    </button>
+
+                    <button type="button"
+                            data-interval="1h"
+                            aria-pressed="false">
+                        1 Hour
+                    </button>
+
+                    <button type="button"
+                            data-interval="1d"
+                            aria-pressed="false">
+                        1 Day
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="stock-chart"></canvas>
+            </div>
+
+            <p id="chart-status">
+                Loading chart data...
+            </p>
+
+        </section>
+
+        <section class="two-column-grid">
+
+            <article class="card" id="forecast">
+
+                <div class="section-heading">
+                    <h2>AI Forecast</h2>
+                    <span class="tag">Machine Learning</span>
+                </div>
+
+                <div class="forecast-details">
+
+                    <div class="detail-row">
+                        <span>Forecast Model</span>
+                        <strong id="model-name">--</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Forecast Baseline Date</span>
+                        <strong id="forecast-date">--</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Lookback Period</span>
+                        <strong id="lookback-days">--</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Forecast Generated</span>
+                        <strong id="forecast-timestamp">--</strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <div class="section-heading">
+                    <h2>Market Statistics (5 Min)</h2>
+                </div>
+
+                <div class="detail-row">
+                    <span>Open</span>
+                    <strong id="market-open">--</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>High</span>
+                    <strong id="market-high">--</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Low</span>
+                    <strong id="market-low">--</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Close</span>
+                    <strong id="market-close">--</strong>
+                </div>
+
+            </article>
+
+        </section>
+
+        <section id="performance">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Model Performance</h2>
+
+                    <p>
+                        Performance on evaluated stored forecasts;
+                        small samples may be unreliable.
+                    </p>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+
+                <article class="card">
+                    <span class="card-label">
+                        Mean Absolute Error
+                    </span>
+
+                    <h3 id="mae">--</h3>
+                    <p>MAE in USD</p>
+                </article>
+
+                <article class="card">
+                    <span class="card-label">
+                        Mean Percentage Error
+                    </span>
+
+                    <h3 id="mape">--</h3>
+                    <p>Mean absolute percentage error</p>
+                </article>
+
+                <article class="card">
+                    <span class="card-label">
+                        Directional Accuracy
+                    </span>
+
+                    <h3 id="directional-accuracy">--</h3>
+                    <p>Correctly predicted price direction</p>
+                </article>
+
+                <article class="card">
+                    <span class="card-label">
+                        Evaluated Forecasts
+                    </span>
+
+                    <h3 id="evaluated-forecasts">--</h3>
+                    <p id="pending-forecasts">Pending: --</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="card infrastructure">
+
+            <h2>Cloud Infrastructure</h2>
+
+            <div class="technology-grid">
+                <span>Microsoft Azure</span>
+                <span>Azure Blob Storage</span>
+                <span>FastAPI</span>
+                <span>Docker</span>
+                <span>GitHub Actions</span>
+                <span>TensorFlow</span>
+                <span>XGBoost</span>
+                <span>Power BI</span>
+            </div>
+
+            <div class="dashboard-links">
+
+                <a href="https://app.powerbi.com/groups/me/reports/e3b2120c-2ada-4e76-a50a-115ef49c3edc/104d92ccf198355d7b3b?experience=power-bi"
+                   target="_blank"
+                   rel="noopener">
+                    View Power BI Dashboard
+                </a>
+
+                <a href="/docs"
+                   target="_blank"
+                   rel="noopener">
+                    Explore API
+                </a>
+
+                <a href="https://github.com/BeriHimanshu/MarketPulse"
+                   target="_blank"
+                   rel="noopener">
+                    GitHub Repository
+                </a>
+
+            </div>
+
+        </section>
+
+        <div id="error-message" role="alert" hidden></div>
+
+    </main>
+
+    <footer>
+
+        <p>MarketPulse | Stock Forecasting &amp; Analytics Platform</p>
+
+        <p>Developed by Himanshu | NJIT Capstone Project</p>
+
+        <p id="last-updated">Dashboard refreshed: --</p>
+
+        <small>
+            For academic and educational purposes only.
+            Forecasts are estimates, not financial advice.
+            Market data may be delayed.
+        </small>
+
+    </footer>
+
+</body>
+</html>

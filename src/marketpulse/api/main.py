@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone
 from functools import lru_cache
+from typing import Literal
 
 import joblib
 import numpy as np
@@ -12,16 +13,26 @@ import pandas as pd
 import tensorflow as tf
 
 from xgboost import XGBRegressor
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 from marketpulse.features.build_features import build_features
 from marketpulse.storage.azure_blob import read_csv_from_azure
 
 
+# ==========================================
+# Project Configuration
+# ==========================================
+
 BASE_DIR = Path(__file__).resolve().parents[3]
 
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
 DATA_DIR = BASE_DIR / "data"
+
+FRONTEND_DIR = (
+    BASE_DIR / "src" / "marketpulse" / "frontend"
+)
 
 DATA_PATH = DATA_DIR / "MSFT_stock_data.csv"
 
@@ -52,15 +63,43 @@ METADATA_PATH = (
 LSTM_WEIGHT = 0.50
 XGBOOST_WEIGHT = 0.50
 
+
+# ==========================================
+# FastAPI Application
+# ==========================================
+
 app = FastAPI(
     title="MarketPulse API",
     description=(
         "Near-Real-Time Stock Forecasting "
         "and Analytics Platform"
     ),
-    version="2.1.0",
+    version="2.2.0",
 )
 
+
+# ==========================================
+# Frontend Integration
+# ==========================================
+
+app.mount(
+    "/static",
+    StaticFiles(directory=str(FRONTEND_DIR)),
+    name="static",
+)
+
+
+@app.get("/", include_in_schema=False)
+def dashboard():
+
+    return FileResponse(
+        FRONTEND_DIR / "index.html"
+    )
+
+
+# ==========================================
+# Data Source Configuration
+# ==========================================
 
 def get_data_source():
 
@@ -87,6 +126,10 @@ def load_dataset(filename):
 
     return pd.read_csv(path)
 
+
+# ==========================================
+# Machine Learning Artifacts
+# ==========================================
 
 @lru_cache(maxsize=1)
 def load_artifacts():
@@ -141,6 +184,10 @@ def load_artifacts():
     )
 
 
+# ==========================================
+# Save Predictions
+# ==========================================
+
 def save_prediction(record):
 
     PREDICTION_HISTORY_PATH.parent.mkdir(
@@ -160,6 +207,10 @@ def save_prediction(record):
         index=False,
     )
 
+
+# ==========================================
+# Generate Ensemble Prediction
+# ==========================================
 
 def generate_prediction():
 
@@ -276,6 +327,10 @@ def generate_prediction():
     return record, details
 
 
+# ==========================================
+# Retrieve Stored Cloud Prediction
+# ==========================================
+
 def get_latest_saved_prediction():
 
     history = load_dataset(
@@ -315,16 +370,24 @@ def get_latest_saved_prediction():
     return latest
 
 
+# ==========================================
+# API: Health Check
+# ==========================================
+
 @app.get("/health")
 def health_check():
 
     return {
         "status": "healthy",
         "application": "MarketPulse",
-        "version": "2.1.0",
+        "version": "2.2.0",
         "data_source": get_data_source(),
     }
 
+
+# ==========================================
+# API: Stock Prediction
+# ==========================================
 
 @app.get("/predict")
 def predict_stock():
@@ -359,31 +422,66 @@ def predict_stock():
         )
 
 
+# ==========================================
+# API: Multi-Interval Market Data
+# ==========================================
+
+MarketInterval = Literal["5m", "1h", "1d"]
+
+MARKET_FILES = {
+    "5m": "MSFT_5min_data.csv",
+    "1h": "MSFT_hourly_data.csv",
+    "1d": "MSFT_stock_data.csv",
+}
+
+
+def load_market_data(interval, require_ohlcv=False):
+    data = load_dataset(MARKET_FILES[interval]).copy()
+
+    if "Ticker" in data.columns:
+        data = data[data["Ticker"] == "MSFT"].copy()
+    elif interval != "1d":
+        raise ValueError("Missing ticker column.")
+
+    if interval == "1d":
+        data["Timestamp"] = pd.to_datetime(
+            data["Date"].astype(str).str[:10],
+            format="%Y-%m-%d", utc=True, errors="coerce",
+        )
+    else:
+        data["Timestamp"] = pd.to_datetime(
+            data["Timestamp"], utc=True, errors="coerce",
+        )
+
+    columns = ["Close"]
+    if require_ohlcv:
+        columns = ["Open", "High", "Low", "Close", "Volume"]
+
+    for column in columns:
+        data[column] = pd.to_numeric(data[column], errors="coerce")
+
+    data = data.dropna(subset=["Timestamp"] + columns)
+    data = data[np.isfinite(data[columns]).all(axis=1)]
+    data = data[data["Close"] > 0]
+    if require_ohlcv:
+        data = data[data["Volume"] >= 0]
+
+    data = data.drop_duplicates(subset=["Timestamp"], keep="last")
+    data = data.sort_values("Timestamp")
+
+    if data.empty:
+        raise ValueError("No valid market data available.")
+    return data
+
+
 @app.get("/market/latest")
-def latest_market_data():
-
+def latest_market_data(interval: MarketInterval = "1h"):
     try:
-
-        hourly = load_dataset(
-            "MSFT_hourly_data.csv"
-        )
-
-        hourly["Timestamp"] = pd.to_datetime(
-            hourly["Timestamp"],
-            utc=True,
-        )
-
-        hourly = hourly.sort_values(
-            "Timestamp"
-        )
-
-        latest = hourly.iloc[-1]
-
-        return {
-            "ticker": str(latest["Ticker"]),
-            "timestamp_utc": latest[
-                "Timestamp"
-            ].isoformat(),
+        latest = load_market_data(interval, require_ohlcv=True).iloc[-1]
+        response = {
+            "ticker": "MSFT",
+            "interval": interval,
+            "timestamp_utc": latest["Timestamp"].isoformat(),
             "open": float(latest["Open"]),
             "high": float(latest["High"]),
             "low": float(latest["Low"]),
@@ -391,13 +489,50 @@ def latest_market_data():
             "volume": int(latest["Volume"]),
             "data_source": get_data_source(),
         }
-
+        if interval == "1d":
+            response["trading_date"] = latest["Timestamp"].date().isoformat()
+        return response
     except Exception:
         raise HTTPException(
             status_code=503,
             detail="Market data temporarily unavailable.",
         )
 
+
+@app.get("/market/history")
+def market_history(
+    limit: int = Query(default=100, ge=1, le=1000),
+    interval: MarketInterval = "1h",
+):
+    try:
+        data = load_market_data(interval).tail(limit)
+        records = []
+        for row in data.itertuples(index=False):
+            record = {
+                "timestamp_utc": row.Timestamp.isoformat(),
+                "close": float(row.Close),
+            }
+            if interval == "1d":
+                record["trading_date"] = row.Timestamp.date().isoformat()
+            records.append(record)
+
+        return {
+            "ticker": "MSFT",
+            "interval": interval,
+            "count": len(records),
+            "data_source": get_data_source(),
+            "records": records,
+        }
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Historical market data temporarily unavailable.",
+        )
+
+
+# ==========================================
+# API: Model Performance Metrics
+# ==========================================
 
 @app.get("/metrics")
 def prediction_metrics():
