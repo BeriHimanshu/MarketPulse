@@ -3,8 +3,7 @@ name: MarketPulse Five-Minute Data Pipeline
 
 on:
   schedule:
-    - cron: '2-57/5 13-20 * * 1-5'
-    - cron: '2-27/5 21 * * 1-5'
+    - cron: '2-57/5 13-21 * * 1-5'
 
   workflow_dispatch:
 
