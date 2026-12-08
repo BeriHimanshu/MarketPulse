@@ -1,13 +1,27 @@
-
 name: MarketPulse CI/CD
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'src/marketpulse/api/**'
+      - 'src/marketpulse/frontend/**'
+      - 'src/marketpulse/models/**'
+      - 'src/marketpulse/features/**'
+      - 'src/marketpulse/storage/**'
+      - 'src/marketpulse/ingestion/**'
+      - 'tests/**'
+      - 'models/**'
+      - 'artifacts/**'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'requirements-api.txt'
+
   pull_request:
     branches:
       - main
+
   workflow_dispatch:
 
 permissions:
@@ -119,14 +133,13 @@ jobs:
               "https://$ACR_LOGIN_SERVER" \
             --output none
 
-      - name: Restart Azure App Service
-        run: |
-          az webapp restart \
-            --resource-group "$RESOURCE_GROUP" \
-            --name "$WEBAPP_NAME"
+      - name: Wait for deployment initialization
+        run: sleep 60
 
       - name: Verify deployed API
         run: |
+          set -o pipefail
+
           BASE_URL="https://${WEBAPP_NAME}.azurewebsites.net"
 
           for attempt in $(seq 1 30); do

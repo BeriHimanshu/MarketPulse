@@ -1,4 +1,4 @@
-"""Centralized MarketPulse automation pipeline."""
+"""Centralized MarketPulse daily forecasting pipeline."""
 
 import argparse
 import subprocess
@@ -9,16 +9,12 @@ import pandas as pd
 import pandas_market_calendars as mcal
 
 from marketpulse.storage.azure_blob import (
-    download_all_datasets,
-    upload_all_datasets,
+    download_file,
+    upload_file,
 )
 
 from marketpulse.ingestion.update_data import (
     update_stock_data,
-)
-
-from marketpulse.ingestion.fetch_hourly_data import (
-    fetch_hourly_data,
 )
 
 from marketpulse.api.main import (
@@ -32,6 +28,16 @@ DATA_DIR = BASE_DIR / "data"
 
 DAILY_PATH = DATA_DIR / "MSFT_stock_data.csv"
 HISTORY_PATH = DATA_DIR / "prediction_history.csv"
+
+
+# Daily forecasting pipeline owns only these datasets.
+# Hourly and five-minute datasets are managed separately.
+
+DAILY_FILES = (
+    "MSFT_stock_data.csv",
+    "prediction_history.csv",
+    "prediction_daily_metrics.csv",
+)
 
 
 def get_trading_sessions():
@@ -122,7 +128,7 @@ def prediction_exists(ticker, latest_date):
 def run_pipeline(upload=False, download=False):
 
     print("\n" + "=" * 55)
-    print("MARKETPULSE AUTOMATION PIPELINE")
+    print("MARKETPULSE DAILY FORECASTING PIPELINE")
     print("=" * 55)
 
     # Prevent uploading stale local datasets.
@@ -132,16 +138,17 @@ def run_pipeline(upload=False, download=False):
             "to restore the latest cloud datasets."
         )
 
-    # Restore existing cloud datasets.
+    # Restore only daily forecasting datasets.
     if download:
 
-        print("\n[0/5] Restoring datasets from Azure")
+        print("\n[0/4] Restoring daily datasets from Azure")
 
-        download_all_datasets()
+        for filename in DAILY_FILES:
+            download_file(filename)
 
     else:
 
-        print("\n[0/5] Using existing local datasets")
+        print("\n[0/4] Using existing local datasets")
 
     latest_session, target_date, target_open = (
         get_trading_sessions()
@@ -150,8 +157,8 @@ def run_pipeline(upload=False, download=False):
     print(f"Latest completed session: {latest_session}")
     print(f"Next forecast target: {target_date}")
 
-    # Step 1: Update historical stock data.
-    print("\n[1/5] Updating historical data")
+    # Step 1: Update historical daily data.
+    print("\n[1/4] Updating historical daily data")
 
     update_stock_data()
 
@@ -161,13 +168,8 @@ def run_pipeline(upload=False, download=False):
 
     print(f"Latest available data: {latest_data_date}")
 
-    # Step 2: Update hourly market data.
-    print("\n[2/5] Updating hourly data")
-
-    fetch_hourly_data()
-
-    # Step 3: Generate ensemble forecast.
-    print("\n[3/5] Generating ensemble forecast")
+    # Step 2: Generate ensemble forecast.
+    print("\n[2/4] Generating ensemble forecast")
 
     if latest_data_date != latest_session:
 
@@ -225,8 +227,8 @@ def run_pipeline(upload=False, download=False):
         print(f"Model: {record['model']}")
         print("Prediction saved successfully.")
 
-    # Step 4: Evaluate previous predictions.
-    print("\n[4/5] Evaluating previous predictions")
+    # Step 3: Evaluate previous predictions.
+    print("\n[3/4] Evaluating previous predictions")
 
     if HISTORY_PATH.exists():
 
@@ -244,38 +246,39 @@ def run_pipeline(upload=False, download=False):
 
         print("No prediction history to evaluate.")
 
-    # Step 5: Persist updated datasets to Azure.
-    print("\n[5/5] Azure Blob Storage synchronization")
+    # Step 4: Synchronize only daily datasets.
+    print("\n[4/4] Azure Blob Storage synchronization")
 
     if upload:
 
-        upload_all_datasets()
+        for filename in DAILY_FILES:
+            upload_file(filename)
 
     else:
 
         print("Azure upload disabled for local testing.")
 
     print("\n" + "=" * 55)
-    print("PIPELINE COMPLETED SUCCESSFULLY")
+    print("DAILY PIPELINE COMPLETED SUCCESSFULLY")
     print("=" * 55)
 
 
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(
-        description="MarketPulse automated forecasting pipeline."
+        description="MarketPulse daily forecasting pipeline."
     )
 
     parser.add_argument(
         "--download",
         action="store_true",
-        help="Restore existing datasets from Azure Blob Storage.",
+        help="Restore daily datasets from Azure Blob Storage.",
     )
 
     parser.add_argument(
         "--upload",
         action="store_true",
-        help="Upload updated datasets to Azure Blob Storage.",
+        help="Upload updated daily datasets to Azure.",
     )
 
     args = parser.parse_args()
