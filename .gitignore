@@ -49,3 +49,7 @@ artifacts/*
 # Temporary backup files
 *.bak
 *.backup
+# Azure Functions generated files
+azure_functions/**/__pycache__/
+azure_functions/**/*.zip
+azure_functions/**/local.settings.json

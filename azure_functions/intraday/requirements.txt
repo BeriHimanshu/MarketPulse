@@ -1,0 +1,7 @@
+azure-functions
+azure-identity==1.27.1
+azure-storage-blob==12.31.0
+numpy==1.26.4
+pandas==3.0.6
+yfinance==1.7.0
+pandas-market-calendars==5.7.0
