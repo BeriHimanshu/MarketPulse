@@ -346,3 +346,225 @@ def marketpulse_hourly(timer: func.TimerRequest):
         )
 
         raise
+# ==========================================
+# Daily Forecasting Automation
+# ==========================================
+
+import json
+
+from urllib.request import Request, urlopen
+
+
+def github_api(path, method="GET", payload=None):
+
+    token = os.environ["GITHUB_PAT"]
+
+    repository = os.environ["GITHUB_REPOSITORY"]
+
+    url = (
+        f"https://api.github.com/repos/"
+        f"{repository}/{path}"
+    )
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+        "User-Agent": "MarketPulse-Azure-Functions"
+    }
+
+    body = None
+
+    if payload is not None:
+
+        body = json.dumps(payload).encode("utf-8")
+
+    request = Request(
+        url,
+        data=body,
+        headers=headers,
+        method=method
+    )
+
+    with urlopen(request, timeout=30) as response:
+
+        content = response.read()
+
+        if content:
+            return json.loads(content)
+
+        return None
+
+
+def forecast_already_exists(session_date):
+
+    credential = ManagedIdentityCredential()
+
+    service = BlobServiceClient(
+        account_url=ACCOUNT_URL,
+        credential=credential
+    )
+
+    blob = service.get_blob_client(
+        container=CONTAINER,
+        blob="prediction_history.csv"
+    )
+
+    history = pd.read_csv(
+        io.BytesIO(
+            blob.download_blob().readall()
+        )
+    )
+
+    existing = history[
+        (history["ticker"] == TICKER)
+        & (
+            history["latest_available_date"]
+            .astype(str).str[:10]
+            == session_date
+        )
+    ]
+
+    return not existing.empty
+
+
+@app.timer_trigger(
+    schedule="0 */15 * * * *",
+    arg_name="timer",
+    run_on_startup=False,
+    use_monitor=True
+)
+def marketpulse_daily(timer: func.TimerRequest):
+
+    logging.info("Daily forecasting timer triggered.")
+
+    try:
+
+        now = pd.Timestamp.now(tz="UTC")
+
+        today = now.tz_convert(
+            "America/New_York"
+        ).date()
+
+        calendar = mcal.get_calendar("NASDAQ")
+
+        schedule = calendar.schedule(
+            start_date=today,
+            end_date=today
+        )
+
+        if schedule.empty:
+
+            logging.info("Non-trading day. Skipping.")
+            return
+
+        market_close = schedule.iloc[0]["market_close"]
+
+        earliest = (
+            market_close
+            + pd.Timedelta(minutes=45)
+        )
+
+        latest = (
+            market_close
+            + pd.Timedelta(hours=4)
+        )
+
+        if not earliest <= now <= latest:
+
+            logging.info(
+                "Outside daily forecasting window."
+            )
+
+            return
+
+        session_date = today.isoformat()
+
+        if forecast_already_exists(session_date):
+
+            logging.info(
+                "Forecast already exists for %s.",
+                session_date
+            )
+
+            return
+
+        workflow = os.environ["GITHUB_WORKFLOW"]
+        branch = os.environ.get("GITHUB_REF", "main")
+
+        result = github_api(
+            f"actions/workflows/{workflow}/runs"
+            f"?branch={branch}&per_page=30"
+        )
+
+        runs = result.get("workflow_runs", [])
+
+        active_statuses = {
+            "queued",
+            "in_progress",
+            "requested",
+            "waiting",
+            "pending"
+        }
+
+        for run in runs:
+
+            if run["status"] in active_statuses:
+
+                logging.info(
+                    "Forecasting workflow already active."
+                )
+
+                return
+
+        recent_runs = [
+            run for run in runs
+            if pd.Timestamp(run["created_at"]) >= earliest
+        ]
+
+        if len(recent_runs) >= 3:
+
+            logging.warning(
+                "Daily forecasting retry limit reached."
+            )
+
+            return
+
+        if recent_runs:
+
+            last_run = max(
+                recent_runs,
+                key=lambda run: run["created_at"]
+            )
+
+            last_created = pd.Timestamp(
+                last_run["created_at"]
+            )
+
+            if now - last_created < pd.Timedelta(minutes=30):
+
+                logging.info(
+                    "Waiting before another dispatch."
+                )
+
+                return
+
+        github_api(
+            f"actions/workflows/{workflow}/dispatches",
+            method="POST",
+            payload={"ref": branch}
+        )
+
+        logging.info(
+            "Daily forecasting workflow dispatched for %s.",
+            session_date
+        )
+
+    except Exception:
+
+        logging.exception(
+            "Daily forecasting automation failed."
+        )
+
+        raise
