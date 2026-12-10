@@ -1,152 +1,59 @@
 # MarketPulse — Near-Real-Time Stock Forecasting & Analytics Platform
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
-![Microsoft Azure](https://img.shields.io/badge/Microsoft-Azure-0078D4)
-![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED)
-![Machine Learning](https://img.shields.io/badge/Machine-Learning-orange)
-![Power BI](https://img.shields.io/badge/Power-BI-F2C811)
-![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-2088FF)
-
 ## Project Overview
 
-MarketPulse is a cloud-based, near-real-time stock forecasting and financial analytics platform developed as a graduate capstone project at the New Jersey Institute of Technology (NJIT).
+MarketPulse is a cloud-based financial analytics and machine learning platform developed to automate stock market data collection, financial feature engineering, next-session stock price forecasting, and performance evaluation.
 
-The platform combines machine learning, automated data engineering pipelines, cloud computing, REST API development, and business intelligence to provide an integrated solution for stock market analysis and forecasting.
+The platform integrates data engineering, machine learning, cloud computing, REST API development, and business intelligence into a unified application.
 
-MarketPulse currently focuses on Microsoft Corporation (MSFT) stock and uses an ensemble of Long Short-Term Memory (LSTM) and XGBoost models to predict the next trading session's closing price.
+The current implementation focuses on Microsoft Corporation (MSFT).
 
-The application is containerized using Docker and deployed on Microsoft Azure App Service, with automated data processing and continuous integration and deployment through GitHub Actions.
+## Project Links
 
----
-
-## Live Application
-
-| Resource | Link |
-|---|---|
-| MarketPulse Dashboard | [Launch Application](https://marketpulse-api.azurewebsites.net/) |
-| REST API Documentation | [Swagger UI](https://marketpulse-api.azurewebsites.net/docs) |
-| API Health Status | [Health Endpoint](https://marketpulse-api.azurewebsites.net/health) |
-| Stock Market Data | [Latest Market Data](https://marketpulse-api.azurewebsites.net/market/latest?interval=5m) |
-| Stock Prediction | [Prediction Endpoint](https://marketpulse-api.azurewebsites.net/predict) |
-| Model Performance | [Evaluation Metrics](https://marketpulse-api.azurewebsites.net/metrics) |
-| Power BI Dashboard | [Analytics Dashboard](https://app.powerbi.com/groups/me/reports/e3b2120c-2ada-4e76-a50a-115ef49c3edc/104d92ccf198355d7b3b?experience=power-bi) |
-
-The Power BI dashboard may require organizational authentication and appropriate access permissions.
+- Live Application: https://marketpulse-api.azurewebsites.net/
+- API Documentation: https://marketpulse-api.azurewebsites.net/docs
+- GitHub Repository: https://github.com/BeriHimanshu/MarketPulse
+- API Health: https://marketpulse-api.azurewebsites.net/health
+- Latest Forecast: https://marketpulse-api.azurewebsites.net/predict
+- Evaluation Metrics: https://marketpulse-api.azurewebsites.net/metrics
 
 ---
 
 ## Project Objectives
 
-- Develop an end-to-end stock forecasting and analytics platform.
-- Automate financial market data collection and preprocessing.
-- Apply machine learning and deep learning techniques to financial time-series forecasting.
-- Implement an ensemble model combining LSTM and XGBoost.
-- Evaluate predicted stock prices against actual market prices.
-- Deploy a scalable, containerized application using Microsoft Azure.
-- Implement automated CI/CD and scheduled data pipelines.
-- Present financial insights through an interactive web dashboard and Power BI.
+- Automate financial market data ingestion.
+- Process five-minute, hourly, and daily stock observations.
+- Generate technical indicators and financial features.
+- Implement LSTM and XGBoost forecasting models.
+- Combine model predictions through ensemble forecasting.
+- Automate daily forecast generation and evaluation.
+- Deploy a publicly accessible cloud-based application.
+- Integrate interactive financial dashboards.
+- Implement secure cloud authentication.
+- Automate application testing and deployment.
 
 ---
 
 ## Key Features
 
-### 1. Automated Market Data Collection
-
-- Microsoft stock market data collected using Yahoo Finance.
-- Five-minute, hourly, and daily historical market data.
-- Automated data ingestion through GitHub Actions.
-- Market calendar awareness for trading sessions and holidays.
-- Duplicate removal and timestamp normalization.
-- Persistent dataset storage using Azure Blob Storage.
-
-### 2. Data Engineering and Feature Engineering
-
-The platform processes historical financial data and generates technical indicators used by the forecasting models.
-
-Key features include:
-
-- Open, High, Low, Close, and Volume (OHLCV).
-- Daily stock returns.
-- Lagged returns.
-- Simple Moving Average (SMA).
-- Exponential Moving Average (EMA).
-- Relative Strength Index (RSI).
-- Moving Average Convergence Divergence (MACD).
-- Historical volatility.
-- Price momentum.
-- Trading volume changes.
-- Price ratios.
-
-### 3. Machine Learning Forecasting
-
-MarketPulse implements a hybrid forecasting approach using:
-
-#### Long Short-Term Memory (LSTM)
-
-LSTM is used to learn temporal relationships and sequential patterns in historical stock market data.
-
-The model uses a 60-trading-day lookback window to estimate the next trading session's return.
-
-#### XGBoost
-
-XGBoost uses engineered financial features to capture nonlinear relationships between technical indicators and stock price movements.
-
-#### Ensemble Forecasting
-
-The final prediction combines the outputs of both models using equal weights.
-
-Final Prediction:
-
-    Predicted Close = (0.5 × LSTM Prediction)
-                    + (0.5 × XGBoost Prediction)
-
-The platform stores forecast results and evaluates them when the corresponding actual market prices become available.
-
-### 4. Interactive Web Dashboard
-
-The MarketPulse frontend provides:
-
-- Latest available stock price.
-- Predicted next trading session closing price.
-- Expected percentage return.
-- Latest trading volume.
-- Five-minute, hourly, and daily price charts.
-- Market open, high, low, and close statistics.
-- Model performance indicators.
-- Data freshness indicators.
-- Automatic dashboard refresh every 60 seconds.
-- Manual data refresh functionality.
-- API availability monitoring.
-- Responsive desktop and mobile layouts.
-
-### 5. Business Intelligence
-
-Microsoft Power BI provides additional financial analytics and model evaluation visualizations.
-
-The dashboard includes:
-
-- Historical stock price trends.
-- Hourly market performance.
-- Predicted versus actual stock prices.
-- Mean Absolute Error (MAE).
-- Mean Absolute Percentage Error (MAPE).
-- Directional accuracy.
-- Forecast evaluation history.
-- Configured scheduled dataset refresh.
-
-### 6. Cloud Deployment and Security
-
-- Microsoft Azure App Service.
-- Azure Blob Storage.
-- Azure Container Registry.
+- Automated five-minute market data ingestion.
+- Automated hourly market data ingestion.
+- Market-calendar-aware scheduling.
+- Completed candle validation.
+- Duplicate observation prevention.
+- Conditional Azure Blob Storage updates.
+- Financial feature engineering using 19 features.
+- LSTM forecasting using 60 trading sessions.
+- XGBoost regression forecasting.
+- Equal-weight ensemble forecasting.
+- Automated daily forecast publication.
+- Historical forecast evaluation.
+- Interactive web dashboard.
+- Power BI analytics dashboard.
+- REST API endpoints.
 - Docker containerization.
-- System-assigned managed identity.
-- Role-Based Access Control (RBAC).
-- Container-level read-only permissions for the production API.
-- GitHub Actions authentication through OpenID Connect (OIDC).
-- HTTPS-enabled production application.
-- Storage connection string removed from production application settings.
+- GitHub Actions CI/CD.
+- Azure managed identity authentication.
 
 ---
 
@@ -154,278 +61,336 @@ The dashboard includes:
 
 ```mermaid
 flowchart TD
+    A[Yahoo Finance] --> B[Azure Functions: Intraday Ingestion]
+    B --> C[Validation and Deduplication]
+    C --> D[(Azure Blob Storage)]
 
-    A[Yahoo Finance Market Data]
+    E[Azure Functions: Daily Timer] --> F[GitHub Actions Daily Pipeline]
+    A --> F
 
-    B[GitHub Actions Five-Minute Pipeline]
-    C[GitHub Actions Hourly Pipeline]
+    F --> G[Daily Data and Feature Engineering]
+    G --> H[LSTM Model]
+    G --> I[XGBoost Model]
 
-    D[Data Cleaning and Validation]
-    E[Feature Engineering]
-
-    F[LSTM Model]
-    G[XGBoost Model]
-
-    H[Ensemble Forecasting]
-    I[Prediction Evaluation]
-
-    J[(Azure Blob Storage)]
-
-    K[FastAPI Backend]
-    L[Docker Container]
-    M[Azure App Service]
-
-    N[Interactive Web Dashboard]
-    O[Power BI Dashboard]
-
-    A --> B
-    A --> C
-
-    B --> D
-    D --> J
-
-    C --> E
-    E --> F
-    E --> G
-
-    F --> H
-    G --> H
-
-    H --> I
-    C --> J
-    H --> J
+    H --> J[Equal-Weight Return Ensemble]
     I --> J
 
-    J --> K
-    K --> L
-    L --> M
+    J --> K[Forecast Generation and Evaluation]
+    K --> D
 
-    M --> N
-    J --> O
+    D --> L[FastAPI Backend]
+    L --> M[Interactive Web Dashboard]
+    D --> N[Power BI Dashboard]
+
+    O[GitHub Actions CI/CD] --> P[Azure Container Registry]
+    P --> Q[Azure App Service]
+    Q --> L
 ```
+
+MarketPulse separates financial data ingestion, forecasting, storage, application serving, and deployment responsibilities.
+
+Azure Functions manages scheduled ingestion, while GitHub Actions executes the daily forecasting workflow and application CI/CD.
+
+Azure Blob Storage provides a shared data layer for the forecasting pipeline, REST API, and business intelligence dashboards.
 
 ---
 
 ## Technology Stack
 
-| Category | Technologies |
+| Category | Technology |
 |---|---|
-| Programming Language | Python 3.11 |
+| Programming Language | Python |
 | Data Processing | Pandas, NumPy |
-| Machine Learning | XGBoost, Scikit-learn |
-| Deep Learning | TensorFlow, Keras, LSTM |
 | Financial Data | Yahoo Finance, yfinance |
-| Market Calendar | pandas-market-calendars |
-| Backend Development | FastAPI, Uvicorn |
-| Frontend Development | HTML, CSS, JavaScript |
-| Data Visualization | Chart.js, Microsoft Power BI |
+| Deep Learning | TensorFlow, Keras |
+| Machine Learning | XGBoost, Scikit-learn |
+| Backend | FastAPI |
+| Application Server | Uvicorn |
+| Frontend | HTML, CSS, JavaScript |
+| Data Visualization | Chart.js |
+| Business Intelligence | Microsoft Power BI |
 | Cloud Platform | Microsoft Azure |
 | Cloud Storage | Azure Blob Storage |
-| Container Registry | Azure Container Registry |
+| Scheduled Automation | Azure Functions |
 | Application Hosting | Azure App Service |
+| Container Registry | Azure Container Registry |
 | Containerization | Docker |
 | CI/CD | GitHub Actions |
-| Cloud Authentication | Managed Identity, OIDC, RBAC |
 | Testing | Pytest |
-| Version Control | Git, GitHub |
+| Authentication | Managed Identity, OIDC |
+| Market Calendar | pandas-market-calendars |
 
 ---
 
-## Repository Structure
+## Architectural Decisions and Trade-offs
 
-The following structure highlights the primary components of the project.
+| Decision | Justification | Trade-off |
+|---|---|---|
+| Azure Functions | Market-aware scheduled ingestion | Requires cloud monitoring |
+| Azure Blob Storage | Simple and economical CSV storage | Limited transactional and querying capabilities |
+| FastAPI | Lightweight REST API development | Requires application hosting |
+| Docker | Consistent deployment environment | Container startup overhead |
+| LSTM | Captures temporal relationships | Higher computational complexity |
+| XGBoost | Captures nonlinear feature relationships | Does not directly process sequences |
+| Equal-weight ensemble | Simple and interpretable model combination | Weights are not independently optimized |
+| Managed Identity | Reduces credential exposure | Requires Azure role configuration |
+| GitHub Actions | Automated testing and deployment | Workflow execution delays are possible |
 
-```text
-MarketPulse/
-│
-├── .github/
-│   └── workflows/
-│       ├── data-pipeline.yml
-│       └── intraday-pipeline.yml
-│
-├── artifacts/
-│   ├── tuned_lstm_model.keras
-│   ├── xgboost_model.json
-│   ├── lstm_feature_scaler.joblib
-│   ├── lstm_target_scaler.joblib
-│   └── lstm_metadata.json
-│
-├── data/
-│
-├── src/
-│   └── marketpulse/
-│       │
-│       ├── api/
-│       │   └── main.py
-│       │
-│       ├── frontend/
-│       │   ├── index.html
-│       │   ├── style.css
-│       │   └── script.js
-│       │
-│       ├── ingestion/
-│       │   ├── fetch_5min_data.py
-│       │   ├── fetch_hourly_data.py
-│       │   └── update_data.py
-│       │
-│       ├── pipeline/
-│       │   ├── run_pipeline.py
-│       │   └── run_intraday_pipeline.py
-│       │
-│       └── storage/
-│           └── azure_blob.py
-│
-├── tests/
-├── Dockerfile
-├── requirements-api.txt
-├── requirements-intraday.txt
-├── .dockerignore
-├── .gitignore
-└── README.md
-```
-
-Raw market datasets and sensitive configuration files are excluded from version control.
+The architecture is a modular cloud application rather than a fully distributed microservices platform.
 
 ---
 
-## Data Storage
+## Financial Data Ingestion
 
-MarketPulse uses Azure Blob Storage as its persistent cloud data layer.
+MarketPulse retrieves historical and intraday financial market data using Yahoo Finance through the yfinance Python library.
 
-The primary datasets include:
+The supported financial observations include:
 
-| Dataset | Description |
+- Open price.
+- High price.
+- Low price.
+- Closing price.
+- Trading volume.
+- Observation timestamp.
+- Stock ticker.
+
+### Supported Data Intervals
+
+| Interval | Purpose |
 |---|---|
-| MSFT_stock_data.csv | Historical daily stock market data |
-| MSFT_hourly_data.csv | Hourly stock market observations |
-| MSFT_5min_data.csv | Five-minute stock market observations |
-| prediction_history.csv | Stored machine learning forecasts |
-| prediction_daily_metrics.csv | Daily forecast evaluation results |
+| Five-minute | Near-real-time market monitoring |
+| Hourly | Intraday trend analysis |
+| Daily | Historical analysis and next-session forecasting |
 
-The production API retrieves these datasets directly from Azure Blob Storage using managed identity authentication.
+MarketPulse does not provide guaranteed exchange-level real-time market data.
 
 ---
 
 ## Automated Data Pipeline
 
-MarketPulse implements two independent automated data pipelines.
+### Five-Minute Ingestion
 
-### Five-Minute Market Data Pipeline
+An Azure Function executes every five minutes and checks whether the current time falls within an eligible NASDAQ trading window.
 
-The intraday pipeline is configured to run at five-minute intervals during a weekday scheduling window.
+The ingestion process:
 
-Its responsibilities include:
+1. Checks the market trading calendar.
+2. Retrieves recent five-minute observations.
+3. Reads the existing cloud dataset.
+4. Normalizes timestamps to UTC.
+5. Validates numeric observations.
+6. Excludes incomplete candles.
+7. Removes duplicate records.
+8. Applies a rolling 30-day retention period.
+9. Conditionally uploads the updated dataset.
 
-1. Verify the current trading session.
-2. Download the existing intraday dataset.
-3. Retrieve recent stock market observations.
-4. Validate and normalize incoming records.
-5. Exclude incomplete five-minute observations.
-6. Remove duplicate records.
-7. Maintain a rolling 30-day intraday dataset.
-8. Upload the updated dataset to Azure Blob Storage.
+### Hourly Ingestion
 
-### Hourly Data and Forecasting Pipeline
+A separate Azure Function checks every 15 minutes for completed hourly observations.
 
-The main pipeline is configured to run hourly on weekdays.
+The pipeline accounts for market opening and closing times, including shortened final trading-session candles.
 
-Its responsibilities include:
+Only completed hourly observations are retained.
 
-1. Download existing datasets from Azure Blob Storage.
-2. Update daily and hourly market data.
-3. Validate completed trading sessions.
-4. Generate a new forecast when an eligible trading session is completed.
-5. Prevent duplicate daily forecasts.
-6. Evaluate previous forecasts against actual market prices.
-7. Calculate model performance metrics.
-8. Synchronize updated datasets with Azure Blob Storage.
+### Daily Forecasting Automation
 
-Forecast generation is based on completed trading sessions rather than every five-minute market observation.
+A third Azure Function checks every 15 minutes for an eligible daily forecasting window.
+
+The configured forecasting window begins 45 minutes after the scheduled market close and ends four hours after the close.
+
+The daily automation:
+
+1. Identifies the completed trading session.
+2. Checks whether a forecast already exists.
+3. Checks for active forecasting workflows.
+4. Applies dispatch retry limits.
+5. Dispatches the GitHub Actions daily workflow.
+6. Updates completed daily market data.
+7. Generates financial features.
+8. Produces the next-session forecast.
+9. Evaluates previously published forecasts.
+10. Uploads updated daily datasets to Azure Blob Storage.
+
+Successful daily workflow execution and forecast publication were verified on December 8, 2026.
+
+Direct Azure Function dispatch-log confirmation for that execution remains pending.
+
+### Concurrency and Duplicate Prevention
+
+MarketPulse uses ticker and timestamp combinations to identify duplicate intraday observations.
+
+Azure Blob Storage ETags are used for conditional intraday updates. If another process modifies a blob after it has been read, the conditional write can reject the stale update.
+
+The daily pipeline checks whether a forecast already exists for the relevant baseline trading date.
+
+These mechanisms reduce duplicate publication and lost updates but do not provide cross-file transactional guarantees.
+
+The original GitHub Actions intraday workflow is retained for manual recovery. It should not be executed concurrently with the Azure ingestion functions.
 
 ---
 
 ## Data Refresh Frequency
 
-| Component | Configured Frequency |
+| Component | Frequency |
 |---|---|
-| Five-minute market ingestion | Every 5 minutes within the configured scheduling window |
-| Main data pipeline | Hourly on weekdays |
-| Daily stock forecasting | Once per eligible completed trading session |
-| Forecast evaluation | During main pipeline execution |
+| Five-minute ingestion | Every 5 minutes |
+| Hourly ingestion | Checks every 15 minutes |
+| Daily forecasting | Once per eligible completed trading session |
+| Forecast evaluation | During daily pipeline execution |
 | Web dashboard | Every 60 seconds |
-| Power BI | Hourly during the configured weekday refresh window |
+| Power BI | Configured hourly weekday refresh |
 | Manual dashboard refresh | On demand |
 
-GitHub Actions scheduling and external market data availability may introduce delays. Therefore, MarketPulse is described as a near-real-time platform rather than a guaranteed real-time trading system.
+Ingestion is subject to market-calendar checks, external data availability, and cloud execution conditions.
 
-The manual dashboard refresh retrieves the latest stored data; it does not directly trigger market data ingestion.
+Manual dashboard refresh retrieves stored data rather than initiating a new ingestion process.
 
 ---
 
-## REST API Endpoints
+## Financial Feature Engineering
 
-The backend is developed using FastAPI and provides the following endpoints.
+MarketPulse generates 19 financial features from historical stock market observations.
 
-| Method | Endpoint | Description |
+| Feature | Description |
+|---|---|
+| Daily_Return | Daily percentage price movement |
+| Return_Lag_1 | Previous session return |
+| Return_Lag_5 | Lagged return |
+| Return_Lag_10 | Lagged return |
+| SMA_20_Ratio | Relative 20-session moving average |
+| SMA_50_Ratio | Relative 50-session moving average |
+| EMA_20_Ratio | Relative exponential moving average |
+| RSI | Relative Strength Index |
+| MACD_Ratio | Relative MACD indicator |
+| Volatility_5 | Short-term volatility |
+| Volatility_10 | Intermediate volatility |
+| Volatility_20 | Longer-window volatility |
+| Momentum_5 | Five-session momentum |
+| Momentum_10 | Ten-session momentum |
+| Volume_Change | Trading volume change |
+| Volume_Log | Log-transformed trading volume |
+| Open_Close_Ratio | Opening-to-closing price relationship |
+| High_Close_Ratio | High-to-closing price relationship |
+| Low_Close_Ratio | Low-to-closing price relationship |
+
+The forecasting target is the next trading session's return.
+
+```text
+Next-Session Return = (Next Close / Current Close) - 1
+```
+
+Historical training and testing use chronological data separation rather than random shuffling.
+
+---
+
+## Machine Learning Models
+
+### Long Short-Term Memory
+
+The LSTM model processes sequences of historical financial features to capture temporal relationships in stock market observations.
+
+| Parameter | Configuration |
+|---|---|
+| Model Type | LSTM |
+| Input Features | 19 |
+| Lookback Window | 60 trading sessions |
+| Prediction Target | Next-session return |
+| Framework | TensorFlow / Keras |
+
+### XGBoost
+
+XGBoost uses the latest available engineered feature row to estimate the next-session return.
+
+The model captures nonlinear relationships between financial indicators, historical returns, volatility, momentum, and trading volume.
+
+### Ensemble Forecasting
+
+MarketPulse combines the LSTM and XGBoost predictions using equal weights.
+
+```text
+Ensemble Return =
+    (0.5 × LSTM Return) + (0.5 × XGBoost Return)
+```
+
+The predicted closing price is calculated as:
+
+```text
+Predicted Close = Current Close × (1 + Ensemble Return)
+```
+
+Returns used in these calculations are expressed as decimals.
+
+The ensemble was designed to combine temporal learning and nonlinear feature-based prediction.
+
+Historical experiments did not establish consistent superiority over the individual LSTM model or naive forecasting baseline.
+
+---
+
+## Cloud Storage
+
+MarketPulse uses Azure Blob Storage to maintain financial datasets and forecasting results.
+
+| Dataset | Purpose |
+|---|---|
+| MSFT_stock_data.csv | Historical daily market data |
+| MSFT_hourly_data.csv | Hourly market observations |
+| MSFT_5min_data.csv | Five-minute market observations |
+| prediction_history.csv | Published forecast history |
+| prediction_daily_metrics.csv | Consolidated forecast evaluation |
+
+Raw financial datasets are excluded from Git tracking.
+
+Cloud-connected development requires appropriate Azure Storage permissions.
+
+---
+
+## REST API
+
+MarketPulse provides REST API endpoints through FastAPI.
+
+| Endpoint | Method | Description |
 |---|---|---|
-| GET | / | Interactive MarketPulse dashboard |
-| GET | /health | Application health status |
-| GET | /predict | Latest stored stock forecast in production |
-| GET | /metrics | Forecast evaluation metrics |
-| GET | /market/latest | Latest market observation |
-| GET | /market/history | Historical market observations |
-| GET | /docs | Interactive Swagger documentation |
-| GET | /redoc | ReDoc API documentation |
-
-### Supported Market Intervals
-
-- `5m` — Five-minute observations.
-- `1h` — Hourly observations.
-- `1d` — Daily observations.
+| / | GET | Interactive web application |
+| /health | GET | Application health status |
+| /predict | GET | Latest available forecast |
+| /metrics | GET | Forecast evaluation metrics |
+| /market/latest | GET | Latest market observation |
+| /market/history | GET | Historical market observations |
+| /docs | GET | Interactive API documentation |
 
 ### Example API Requests
-
-Retrieve the application health status:
 
 ```bash
 curl https://marketpulse-api.azurewebsites.net/health
 ```
 
-Retrieve the latest five-minute stock observation:
-
 ```bash
 curl "https://marketpulse-api.azurewebsites.net/market/latest?interval=5m"
 ```
-
-Retrieve the latest 100 hourly observations:
 
 ```bash
 curl "https://marketpulse-api.azurewebsites.net/market/history?interval=1h&limit=100"
 ```
 
-Retrieve the latest stock forecast:
-
 ```bash
 curl https://marketpulse-api.azurewebsites.net/predict
 ```
-
-Retrieve model evaluation metrics:
 
 ```bash
 curl https://marketpulse-api.azurewebsites.net/metrics
 ```
 
-### Example Prediction Response
+### Example Forecast Response
 
-The following response was recorded on December 7, 2026.
+The following production forecast was recorded on December 8, 2026.
 
 ```json
 {
   "ticker": "MSFT",
-  "latest_available_date": "2026-12-07",
-  "actual_latest_close": 458.57,
-  "predicted_next_day_return_pct": 0.4094,
-  "predicted_next_day_close": 460.45,
+  "latest_available_date": "2026-12-08",
+  "actual_latest_close": 476.88,
+  "predicted_next_day_return_pct": -0.0115,
+  "predicted_next_day_close": 476.83,
   "lookback_days": 60,
   "model": "Tuned LSTM + XGBoost Ensemble",
   "forecast_source": "stored",
@@ -433,48 +398,194 @@ The following response was recorded on December 7, 2026.
 }
 ```
 
-The example represents a historical forecast response, not a current stock price or investment recommendation.
+This response represents a historical forecast snapshot rather than a current market price.
 
 ---
 
-## Model Evaluation
+## Interactive Web Application
 
-MarketPulse evaluates forecasting performance using the following metrics.
+The MarketPulse web application provides:
 
-### Mean Absolute Error (MAE)
+- Latest stock price.
+- Predicted next-session closing price.
+- Predicted percentage return.
+- Five-minute price charts.
+- Hourly price charts.
+- Daily historical charts.
+- Trading volume information.
+- Market data timestamps.
+- Forecast evaluation metrics.
+- API health indicators.
+- Automatic dashboard refresh.
+- Manual refresh controls.
+- Power BI dashboard navigation.
 
-Measures the average absolute difference between predicted and actual stock prices.
+The application is publicly accessible through Azure App Service.
 
-### Mean Absolute Percentage Error (MAPE)
+---
 
-Measures the average prediction error relative to the actual stock price, expressed as a percentage.
+## Power BI Dashboard
 
-### Root Mean Squared Error (RMSE)
+MarketPulse integrates Microsoft Power BI with Azure Blob Storage for financial analytics and forecasting performance visualization.
 
-Measures prediction error while assigning greater importance to larger errors. RMSE is used during historical model evaluation.
+### Market Overview
 
-### Directional Accuracy
+- Historical stock price trends.
+- Hourly market observations.
+- Latest available hourly price.
+- Trading volume.
+- Market data timestamps.
 
-Measures how frequently the model correctly predicts whether the stock price will increase or decrease.
+### Forecasting Performance
 
-### Preliminary Production Results
+- Predicted versus actual closing prices.
+- Mean Absolute Error.
+- Mean Absolute Percentage Error.
+- Directional accuracy.
+- Evaluated forecast count.
 
-The following results were recorded on December 7, 2026.
+Scheduled Power BI refresh execution and updated cloud data were observed during production validation.
+
+Access to the Power BI report may require organizational authentication and appropriate sharing permissions.
+
+---
+
+## Historical Model Evaluation
+
+The following results were obtained during historical model comparison.
+
+| Model | RMSE | MAE | Directional Accuracy |
+|---|---:|---:|---:|
+| Naive Baseline | 7.1327 | 4.8736 | — |
+| Original LSTM | 7.1429 | 4.8741 | 52.62% |
+| XGBoost | 7.3652 | 5.0328 | 51.14% |
+| Original Ensemble | 7.1876 | 4.8923 | 52.08% |
+| Tuned LSTM | 7.1336 | 4.8734 | 51.68% |
+
+The tuned LSTM reduced RMSE by approximately 0.13% compared with the original LSTM.
+
+The naive baseline achieved the lowest historical RMSE among these recorded results.
+
+The tuned ensemble requires additional independent historical evaluation before claims of improved forecasting performance can be established.
+
+---
+
+## Production Forecast Evaluation
+
+The following production metrics were recorded on December 8, 2026.
 
 | Evaluation Metric | Observed Result |
 |---|---:|
-| Mean Absolute Error | $2.12 |
-| Mean Absolute Percentage Error | 0.4605% |
+| Mean Absolute Error | $6.89 |
+| Mean Absolute Percentage Error | 1.4554% |
 | Directional Accuracy | 100.00% |
-| Total Daily Forecasts | 3 |
-| Evaluated Forecasts | 2 |
+| Total Daily Forecasts | 4 |
+| Evaluated Forecasts | 3 |
 | Pending Forecasts | 1 |
 
-These results represent an initial production evaluation with a limited number of observations.
+These results represent a preliminary production evaluation.
 
-A larger evaluation period is required before drawing conclusions about the reliability or generalization performance of the forecasting model.
+The evaluated sample is small and includes forecasts generated using different model configurations.
 
-The ensemble has not yet demonstrated consistent superiority over the historical baseline models.
+The observed directional accuracy should not be interpreted as evidence of long-term predictive reliability.
+
+---
+
+## Testing and Validation
+
+### Automated Testing
+
+Run the complete local test suite using:
+
+```bash
+pip install pytest httpx
+PYTHONPATH=src python -m pytest tests/ -v
+```
+
+### Recorded Validation Results
+
+| Validation Category | Result |
+|---|---:|
+| Automated regression tests | 27/27 passed |
+| Manual frontend checks | 12/12 passed |
+| Consolidated functional checks | 20/21 verified |
+
+These categories may overlap and should not be added together as independent test counts.
+
+Test pass rate does not represent code coverage.
+
+### Manual Frontend Testing
+
+| Test Case | Result |
+|---|---|
+| Dashboard availability | Passed |
+| API status indicator | Passed |
+| Latest stock price | Passed |
+| Predicted closing price | Passed |
+| Predicted percentage return | Passed |
+| Five-minute chart | Passed |
+| Hourly chart | Passed |
+| Daily chart | Passed |
+| Manual refresh | Passed |
+| Forecast evaluation metrics | Passed |
+| Power BI dashboard link | Passed |
+| API documentation link | Passed |
+
+### Operational Validation
+
+- Automatic five-minute ingestion observed.
+- Automatic hourly ingestion observed.
+- Daily forecasting workflow execution verified.
+- Daily forecast publication verified.
+- Power BI scheduled refresh observed.
+- Production API functionality verified.
+- Managed identity authentication verified.
+- GitHub Actions CI/CD execution verified.
+
+### Remaining Validation
+
+- Direct Azure Function daily dispatch-log confirmation.
+- Long-term forecasting performance.
+- Independent reproducibility of local setup.
+- Zero-downtime application deployment.
+- Extended load and scalability testing.
+
+---
+
+## Repository Structure
+
+The following is a simplified overview of the project repository.
+
+```text
+MarketPulse/
+├── .github/
+│   └── workflows/
+│       ├── ci-cd.yml
+│       ├── data-pipeline.yml
+│       └── intraday-pipeline.yml
+├── azure_functions/
+│   └── intraday/
+│       ├── function_app.py
+│       ├── host.json
+│       └── requirements.txt
+├── src/
+│   └── marketpulse/
+│       ├── api/
+│       ├── frontend/
+│       ├── features/
+│       ├── ingestion/
+│       ├── models/
+│       ├── pipeline/
+│       └── storage/
+├── artifacts/
+├── data/
+├── tests/
+├── Dockerfile
+├── requirements-api.txt
+├── requirements-intraday.txt
+├── .gitignore
+└── Readme.md
+```
 
 ---
 
@@ -482,12 +593,12 @@ The ensemble has not yet demonstrated consistent superiority over the historical
 
 ### Prerequisites
 
-- Python 3.11
-- Git
-- Conda or Python virtual environment
-- Docker (optional)
-- Azure CLI (for cloud-connected development)
-- Appropriate Azure Storage permissions
+- Python 3.11.
+- Git.
+- Conda or Python virtual environment.
+- Docker (optional).
+- Azure CLI for cloud-connected development.
+- Appropriate Azure Storage permissions.
 
 ### Step 1: Clone the Repository
 
@@ -496,14 +607,14 @@ git clone https://github.com/BeriHimanshu/MarketPulse.git
 cd MarketPulse
 ```
 
-### Step 2: Create a Python Environment
+### Step 2: Create the Python Environment
 
 ```bash
 conda create -n marketpulse python=3.11 -y
 conda activate marketpulse
 ```
 
-Alternatively, create a standard Python virtual environment:
+Alternatively:
 
 ```bash
 python3.11 -m venv venv
@@ -523,30 +634,48 @@ For intraday pipeline development:
 pip install -r requirements-intraday.txt
 ```
 
-### Step 4: Configure the Application
+For automated testing:
 
-MarketPulse supports both local and Azure-based data sources.
+```bash
+pip install pytest httpx
+```
 
-#### Local Data Configuration
-
-Place the required market datasets in the `data/` directory and ensure that the trained model artifacts are available in `artifacts/`.
+### Step 4: Configure Local Data
 
 ```bash
 export PYTHONPATH=src
 export MARKETPULSE_DATA_SOURCE=local
 ```
 
-The raw datasets are not included in the repository and must be prepared or obtained separately.
+Place the required financial datasets in the data directory and ensure that the trained model artifacts are available.
 
-#### Azure Data Configuration
+Raw datasets are not distributed through the repository and must be obtained or prepared separately.
 
-Authenticate using Azure CLI:
+### Step 5: Start the Application
+
+```bash
+python -m uvicorn marketpulse.api.main:app \
+  --host 127.0.0.1 \
+  --port 8000
+```
+
+Application:
+
+http://127.0.0.1:8000
+
+API documentation:
+
+http://127.0.0.1:8000/docs
+
+### Azure-Connected Development
+
+Authenticate with Azure:
 
 ```bash
 az login
 ```
 
-Configure the storage environment:
+Configure the environment:
 
 ```bash
 export PYTHONPATH=src
@@ -556,35 +685,13 @@ export AZURE_STORAGE_ACCOUNT_URL=https://YOUR_STORAGE_ACCOUNT.blob.core.windows.
 export AZURE_STORAGE_CONTAINER=marketpulse-data
 ```
 
-Replace `YOUR_STORAGE_ACCOUNT` with the appropriate Azure Storage account name.
+Replace YOUR_STORAGE_ACCOUNT with the appropriate storage account name.
 
-The authenticated Azure user must have the required Storage Blob Data Reader permissions.
-
-### Step 5: Start the FastAPI Application
-
-```bash
-python -m uvicorn marketpulse.api.main:app \
-  --host 127.0.0.1 \
-  --port 8000
-```
-
-Open the application:
-
-```text
-http://127.0.0.1:8000
-```
-
-API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
+The authenticated user must have the necessary Azure Storage permissions.
 
 ---
 
-## Running with Docker
-
-MarketPulse is containerized to provide a consistent application runtime.
+## Docker Containerization
 
 ### Build the Docker Image
 
@@ -592,7 +699,7 @@ MarketPulse is containerized to provide a consistent application runtime.
 docker build -t marketpulse-api .
 ```
 
-### Run with Local Datasets
+### Run the Container
 
 ```bash
 docker run --rm \
@@ -603,138 +710,80 @@ docker run --rm \
   marketpulse-api
 ```
 
-The local data directory must contain the required datasets.
+The required local datasets must be available in the mounted data directory.
 
 Open:
 
-```text
 http://localhost:8000
-```
 
-For production deployment, the Docker container is hosted on Azure App Service and configured to authenticate with Azure Blob Storage through its system-assigned managed identity.
+The production Docker container is hosted on Azure App Service.
 
 ---
 
 ## Continuous Integration and Deployment
 
-GitHub Actions automates the application testing and deployment process.
-
 ```mermaid
 flowchart LR
-
-    A[Developer Code Changes]
-    B[GitHub Main Branch]
-    C[Automated Regression Tests]
-    D[Docker Image Build]
-    E[Azure Container Registry]
-    F[Azure App Service]
-    G[Production Verification]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
+    A[Code Changes] --> B[GitHub]
+    B --> C[Regression Tests]
+    C --> D[Docker Build]
+    D --> E[Azure Container Registry]
+    E --> F[Azure App Service]
+    F --> G[Production Verification]
 ```
 
-The CI/CD workflow includes:
+GitHub Actions automates:
 
 1. Repository checkout.
 2. Python environment configuration.
 3. Dependency installation.
-4. Automated API regression testing.
-5. Azure authentication through OIDC.
+4. Selected API regression tests.
+5. Azure authentication using OIDC.
 6. Docker image creation.
-7. Container image upload to Azure Container Registry.
+7. Container image publication.
 8. Azure App Service deployment.
 9. Production API verification.
 
-The scheduled data pipelines operate independently of the application deployment workflow.
+Application deployment is separated from financial data processing.
+
+Documentation-only changes are excluded by the configured CI/CD push path filters.
+
+Zero-downtime deployment has not been independently demonstrated.
 
 ---
 
 ## Security Implementation
 
-MarketPulse follows a least-privilege approach to cloud resource access.
-
 ### Production Application
 
-- System-assigned managed identity enabled.
-- Storage Blob Data Reader role assigned at the data container level.
-- No storage connection string required by the production application.
-- HTTPS-enabled application access.
+- System-assigned managed identity.
+- Container-scoped Storage Blob Data Reader permissions.
+- HTTPS application access.
+- Environment-based configuration.
+- No storage connection string required for production dataset access.
+
+### Azure Functions
+
+- Managed identity for financial dataset access.
+- Container-scoped storage write permissions.
+- GitHub workflow dispatch credentials stored in Function App settings.
+- Conditional Blob Storage updates.
 
 ### GitHub Actions
 
 - OpenID Connect authentication with Microsoft Azure.
-- No long-lived Azure client secret required for workflow authentication.
-- Role-based access to deployment and storage resources.
-- Separate permissions for application reads and pipeline writes.
+- No long-lived Azure client secret required for OIDC authentication.
+- Role-based cloud resource access.
+- Separate application and pipeline responsibilities.
 
 ### Repository Security
 
 - Sensitive credentials excluded from version control.
-- Environment-based configuration.
 - Raw datasets excluded from Git tracking.
 - Approved dataset filename validation.
+- Environment-based configuration.
 
-The production dashboard and its read-only API endpoints are intentionally publicly accessible for demonstration purposes.
-
----
-
-## Testing and Validation
-
-MarketPulse has undergone automated regression testing and manual production validation.
-
-### Automated Testing
-
-Run the test suite using:
-
-```bash
-PYTHONPATH=src python -m pytest -v
-```
-
-Pytest must be installed in the active development environment.
-
-Latest recorded automated regression test results:
-
-| Result | Count |
-|---|---:|
-| Passed | 27 |
-| Failed | 0 |
-
-### Production Frontend Testing
-
-| Test Case | Result |
-|---|---|
-| Dashboard availability | Passed |
-| API status indicator | Passed |
-| Latest stock price | Passed |
-| Predicted closing price | Passed |
-| Predicted percentage return | Passed |
-| Five-minute chart | Passed |
-| Hourly chart | Passed |
-| Daily chart | Passed |
-| Manual refresh | Passed |
-| Model performance metrics | Passed |
-| Power BI dashboard link | Passed |
-| API documentation link | Passed |
-
-### Cloud Security Testing
-
-- Managed identity authentication verified.
-- Production health endpoint verified.
-- Azure market data retrieval verified.
-- Stored forecast retrieval verified.
-- Model evaluation metrics retrieval verified.
-- Production data access verified after removing the storage connection string.
-
-### Remaining Operational Validation
-
-- Reliable automatic five-minute ingestion during trading sessions.
-- Power BI scheduled refresh execution.
-- Long-term application availability and forecasting performance.
+The public application and read-only API endpoints are intentionally accessible for academic demonstration.
 
 ---
 
@@ -742,9 +791,8 @@ Latest recorded automated regression test results:
 
 | Component | Status |
 |---|---|
-| Market data ingestion | Implemented |
-| Data preprocessing | Implemented |
-| Feature engineering | Implemented |
+| Financial data ingestion | Implemented |
+| Financial feature engineering | Implemented |
 | LSTM forecasting | Implemented |
 | XGBoost forecasting | Implemented |
 | Ensemble forecasting | Implemented |
@@ -754,25 +802,59 @@ Latest recorded automated regression test results:
 | Azure Blob Storage | Operational |
 | Docker containerization | Completed |
 | GitHub Actions CI/CD | Verified |
-| Hourly automated pipeline | Scheduled runs observed |
-| Five-minute data pipeline | Manual execution verified |
-| Automatic five-minute scheduling | Pending operational verification |
+| Automatic five-minute ingestion | Verified |
+| Automatic hourly ingestion | Verified |
+| Daily forecasting workflow | Execution and publication verified |
+| Daily Azure Function dispatch | Implemented; direct log verification pending |
 | Power BI dashboard | Implemented |
-| Power BI scheduled refresh | Configured; verification pending |
+| Power BI scheduled refresh | Verified |
 | Managed identity authentication | Verified |
+| Automated model retraining | Future enhancement |
+
+---
+
+## Engineering Challenges and Lessons Learned
+
+### Unreliable Scheduled Workflows
+
+The original implementation relied on GitHub Actions scheduling for intraday ingestion.
+
+Scheduled execution was not sufficiently reliable for the intended near-real-time update frequency.
+
+The ingestion architecture was migrated to Azure Functions, separating market data collection from application deployment.
+
+### Concurrent Dataset Updates
+
+Multiple data processing operations introduced the risk of stale updates and duplicate records.
+
+MarketPulse uses timestamp-based deduplication and conditional Blob Storage writes to reduce these risks.
+
+### Forecasting Performance
+
+The ensemble did not consistently outperform simpler historical forecasting baselines.
+
+This demonstrated the importance of empirical benchmarking rather than assuming that increased model complexity guarantees better performance.
+
+### Cloud Deployment
+
+Container initialization and application deployment introduced temporary availability issues.
+
+Deployment verification and workflow separation were improved, although zero-downtime operation remains unverified.
 
 ---
 
 ## Project Limitations
 
-- The current implementation supports Microsoft Corporation (MSFT) stock only.
-- Market data availability depends on an external data provider.
-- Scheduled workflows may experience execution delays.
-- The platform does not provide guaranteed real-time exchange data.
-- Financial market volatility can reduce forecasting accuracy.
-- Preliminary production evaluation results are based on a small number of forecasts.
-- The ensemble has not yet demonstrated consistent improvement over baseline forecasting models.
-- Automated model retraining is not currently implemented.
+- The current implementation supports MSFT stock only.
+- Financial data depends on an external provider.
+- Market observations may be delayed or incomplete.
+- The platform does not guarantee exchange-level real-time data.
+- Production evaluation is based on a small forecast sample.
+- Ensemble superiority has not been established.
+- Automated model retraining is not implemented.
+- Long-term availability has not been independently verified.
+- Direct daily dispatch-log confirmation remains pending.
+- Zero-downtime deployment has not been demonstrated.
 - The platform does not execute financial trades.
 
 ---
@@ -786,10 +868,11 @@ Latest recorded automated regression test results:
 - Expand historical backtesting and walk-forward validation.
 - Integrate financial news and sentiment analysis.
 - Introduce model drift monitoring.
-- Implement automated alerts for market data and pipeline failures.
+- Implement automated pipeline failure alerts.
 - Improve market-session-aware data freshness indicators.
-- Explore more reliable cloud-native scheduling mechanisms.
-- Add application monitoring and performance optimization.
+- Strengthen cloud-native scheduling observability.
+- Improve application monitoring and performance.
+- Introduce forecast uncertainty estimation.
 
 ---
 
@@ -804,10 +887,36 @@ The development of MarketPulse provided practical experience in:
 - REST API development.
 - Cloud architecture and deployment.
 - Docker containerization.
-- Continuous integration and continuous deployment.
+- Continuous integration and deployment.
 - Cloud identity and access management.
+- Concurrency control and data consistency.
 - Business intelligence and data visualization.
+- Empirical model evaluation.
 - End-to-end machine learning application development.
+
+---
+
+## Research References
+
+1. S. Hochreiter and J. Schmidhuber, "Long Short-Term Memory," Neural Computation, vol. 9, no. 8, pp. 1735–1780, 1997.
+   https://doi.org/10.1162/neco.1997.9.8.1735
+
+2. T. Chen and C. Guestrin, "XGBoost: A Scalable Tree Boosting System," Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 785–794, 2016.
+   https://doi.org/10.1145/2939672.2939785
+
+3. "Tackling Requirements Uncertainty in Software Projects: A Cognitive Approach," International Journal of Cognitive Computing in Engineering, 2021.
+
+### Technical Documentation
+
+- Azure Functions: https://learn.microsoft.com/en-us/azure/azure-functions/
+- Microsoft Azure: https://learn.microsoft.com/en-us/azure/
+- Power BI: https://learn.microsoft.com/en-us/power-bi/
+- FastAPI: https://fastapi.tiangolo.com/
+- GitHub Actions: https://docs.github.com/en/actions
+- Docker: https://docs.docker.com/
+- yfinance: https://ranaroussi.github.io/yfinance/
+- TensorFlow: https://www.tensorflow.org/
+- XGBoost: https://xgboost.readthedocs.io/
 
 ---
 
@@ -819,7 +928,11 @@ Master of Science in Data Science
 
 New Jersey Institute of Technology (NJIT)
 
-Graduate Capstone Project
+Course: YWCC 691 — Graduate Capstone
+
+Professor: Prabhat Vaish
+
+Semester: Fall 2026
 
 GitHub: [BeriHimanshu](https://github.com/BeriHimanshu)
 
@@ -827,11 +940,11 @@ GitHub: [BeriHimanshu](https://github.com/BeriHimanshu)
 
 ## Acknowledgments
 
-This project was developed as part of the graduate capstone experience at the New Jersey Institute of Technology.
+MarketPulse was developed as an individual graduate capstone project at the New Jersey Institute of Technology.
 
-Special acknowledgment to the faculty and academic resources that supported the development of this project.
+Special acknowledgment to Professor Prabhat Vaish and the academic resources that supported the development of this project.
 
-The project also utilizes open-source technologies and financial data resources, including Python, TensorFlow, XGBoost, FastAPI, Yahoo Finance, Microsoft Azure, and GitHub Actions.
+The project utilizes open-source technologies, financial data resources, and cloud computing services to demonstrate an end-to-end financial analytics and machine learning application.
 
 ---
 
@@ -839,11 +952,13 @@ The project also utilizes open-source technologies and financial data resources,
 
 MarketPulse is developed for academic, educational, and research purposes.
 
-The forecasts and financial analytics presented by the platform are generated using historical market data and machine learning models. They should not be interpreted as financial advice or guarantees of future stock market performance.
+The forecasts and financial analytics presented by the platform are generated using historical market data and machine learning models.
+
+They should not be interpreted as financial advice or guarantees of future stock market performance.
 
 Market data may be delayed, incomplete, or subject to external provider limitations.
 
-Users should independently verify financial information before making any investment decisions.
+Users should independently verify financial information before making investment decisions.
 
 ---
 
